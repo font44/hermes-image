@@ -2,7 +2,7 @@
 
 This extends `nousresearch/hermes-agent:latest-desktop` with Bitwarden (`bw`), Forgejo (`fj`), GitHub (`gh`), and Himalaya (`himalaya`). It leaves any CLI already on the upstream `PATH` untouched and keeps the upstream entrypoint and configuration.
 
-GitHub Actions rebuilds the Linux AMD64 image daily at 04:23 UTC, pulling the latest upstream desktop image on each build. It checks all four commands before publishing to `ghcr.io/<owner>/<repo>:latest`. You can also run **Build Hermes desktop image** manually from the Actions tab. If you want anonymous pulls, make the GHCR package public.
+GitHub Actions pulls the latest upstream desktop image daily at midnight UTC, builds for Linux AMD64, and tests all four CLIs before publishing to `ghcr.io/font44/hermes-image:latest`. You can also run the workflow manually from the Actions tab.
 
 Build the Linux AMD64 image locally:
 

@@ -44,15 +44,8 @@ if ! command -v bw >/dev/null 2>&1; then
 fi
 
 if ! command -v fj >/dev/null 2>&1; then
-    fetch https://codeberg.org/api/v1/repos/forgejo-contrib/forgejo-cli/releases/latest -o "$work/release.json"
-    release_url=$(python3 -c '
-import json
-import sys
-with open(sys.argv[1]) as release:
-    print(next(asset["browser_download_url"] for asset in json.load(release)["assets"]
-               if asset["name"] == "forgejo-cli-x86_64-linux.tar.gz"))
-' "$work/release.json")
-    fetch "$release_url" -o "$work/forgejo.tar.gz"
+    fetch https://codeberg.org/forgejo-contrib/forgejo-cli/releases/download/latest/forgejo-cli-x86_64-linux.tar.gz \
+        -o "$work/forgejo.tar.gz"
     tar -xzOf "$work/forgejo.tar.gz" fj > "$work/fj"
     install -m 0755 "$work/fj" /usr/local/bin/fj
 fi

@@ -2,22 +2,19 @@ name: Build Hermes desktop image
 
 on:
   schedule:
-    - cron: '23 4 * * *'
+    - cron: '0 0 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - Dockerfile
-      - .dockerignore
-      - install-clis.sh
-      - .github/workflows/image.yml
 
 permissions:
   contents: read
   packages: write
 
-concurrency:
-  group: build-hermes-desktop
+concurrency: build-hermes-desktop
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}:latest
 
 jobs:
   image:
@@ -26,10 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Build from the latest upstream desktop image
-        run: |
-          image="ghcr.io/${GITHUB_REPOSITORY,,}:latest"
-          docker build --platform linux/amd64 --pull --no-cache --tag "$image" .
-          echo "IMAGE=$image" >> "$GITHUB_ENV"
+        run: docker build --platform linux/amd64 --pull --no-cache --tag "$IMAGE" .
       - name: Smoke-test the CLIs as the Hermes user
         run: |
           docker run --rm --network none --user hermes --env HOME=/tmp --entrypoint /bin/sh "$IMAGE" -ec '
