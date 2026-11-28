@@ -31,6 +31,7 @@ jobs:
             fj version
             gh --version
             himalaya --version
+            nvim --version
           '
       - name: Publish to GitHub Container Registry
         if: github.ref_name == github.event.repository.default_branch
