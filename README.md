@@ -7,6 +7,7 @@ This extends `nousresearch/hermes-agent:latest-desktop` with the following tools
 - GitHub (`gh`) from its signed APT repository
 - Himalaya (`himalaya`) from its signed APT repository
 - Neovim (`nvim`) from the base image’s APT repositories
+- yt-dlp (`yt-dlp`) from its latest GitHub release
 
 The build fails before installing anything if any of these executables is already on the upstream `PATH`. The upstream entrypoint and configuration are unchanged.
 
@@ -20,5 +21,6 @@ docker run --rm --network none --user hermes --env HOME=/tmp --entrypoint /bin/s
   gh --version
   himalaya --version
   nvim --version
+  yt-dlp --version
 '
 ```

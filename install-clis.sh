@@ -5,7 +5,7 @@ if [ "$(uname -m)" != x86_64 ]; then
     exit 1
 fi
 
-for cli in bw fj gh himalaya nvim; do
+for cli in bw fj gh himalaya nvim yt-dlp; do
     if command -v "$cli" >/dev/null 2>&1; then
         printf 'Cannot install extra tools: %s is already on PATH.\n' "$cli" >&2
         exit 1
@@ -43,3 +43,6 @@ fetch https://codeberg.org/forgejo-contrib/forgejo-cli/releases/download/latest/
     -o "$work/forgejo.tar.gz"
 tar -xzOf "$work/forgejo.tar.gz" fj > "$work/fj"
 install -m 0755 "$work/fj" /usr/local/bin/fj
+
+fetch https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux -o "$work/yt-dlp"
+install -m 0755 "$work/yt-dlp" /usr/local/bin/yt-dlp
