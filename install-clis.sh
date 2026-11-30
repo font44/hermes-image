@@ -5,7 +5,7 @@ if [ "$(uname -m)" != x86_64 ]; then
     exit 1
 fi
 
-for cli in bw fj gh himalaya nvim yt-dlp; do
+for cli in bw fj gh himalaya nvim whisper-ctranslate2 yt-dlp; do
     if command -v "$cli" >/dev/null 2>&1; then
         printf 'Cannot install extra tools: %s is already on PATH.\n' "$cli" >&2
         exit 1
@@ -32,7 +32,8 @@ fetch https://pkg.pimalaya.org/pimalaya.asc -o "$himalaya_key"
 } > "$sources"
 
 apt-get update
-DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends gh himalaya neovim
+DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    gh himalaya neovim libportaudio2 python3-venv
 apt-get clean
 rm -f "$sources" "$gh_key" "$himalaya_key"
 rm -rf /var/lib/apt/lists/*
@@ -43,6 +44,11 @@ fetch https://codeberg.org/forgejo-contrib/forgejo-cli/releases/download/latest/
     -o "$work/forgejo.tar.gz"
 tar -xzOf "$work/forgejo.tar.gz" fj > "$work/fj"
 install -m 0755 "$work/fj" /usr/local/bin/fj
+
+whisper_env=/opt/whisper-ctranslate2
+/usr/bin/python3 -m venv "$whisper_env"
+"$whisper_env/bin/python" -m pip install --no-cache-dir whisper-ctranslate2
+ln -s "$whisper_env/bin/whisper-ctranslate2" /usr/local/bin/whisper-ctranslate2
 
 fetch https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux -o "$work/yt-dlp"
 install -m 0755 "$work/yt-dlp" /usr/local/bin/yt-dlp

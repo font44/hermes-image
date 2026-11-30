@@ -2,7 +2,7 @@ name: Build Hermes desktop image
 
 on:
   schedule:
-    - cron: '0 0 * * 2'
+    - cron: '0 0 * * 3'
   workflow_dispatch:
   push:
     branches: [main]
@@ -32,6 +32,7 @@ jobs:
             gh --version
             himalaya --version
             nvim --version
+            whisper-ctranslate2 --help >/dev/null
             yt-dlp --version
           '
       - name: Publish to GitHub Container Registry
