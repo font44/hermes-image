@@ -1,8 +1,7 @@
 name: Build Hermes desktop image
 
 on:
-  schedule:
-    - cron: '0 0 * * 3'
+  pull_request:
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,7 +10,7 @@ permissions:
   contents: read
   packages: write
 
-concurrency: build-hermes-desktop
+concurrency: build-hermes-desktop-${{ github.ref }}
 
 env:
   IMAGE: ghcr.io/${{ github.repository }}:latest
@@ -21,22 +20,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
-      - name: Build from the latest upstream desktop image
-        run: docker build --platform linux/amd64 --pull --no-cache --tag "$IMAGE" .
-      - name: Smoke-test the CLIs as the Hermes user
-        run: |
-          docker run --rm --network none --user hermes --env HOME=/tmp --entrypoint /bin/sh "$IMAGE" -ec '
-            bw --version
-            fj version
-            gh --version
-            himalaya --version
-            nvim --version
-            whisper-ctranslate2 --help >/dev/null
-            yt-dlp --version
-          '
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
+        with:
+          github_access_token: ${{ github.token }}
+      - name: Build the Nix CLI layer and assemble the image
+        run: ./build-image.sh "$IMAGE"
       - name: Publish to GitHub Container Registry
-        if: github.ref_name == github.event.repository.default_branch
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

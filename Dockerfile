@@ -1,4 +1,3 @@
-FROM docker.io/nousresearch/hermes-agent:latest-desktop
+FROM docker.io/nousresearch/hermes-agent:latest-desktop@sha256:458f6f0e3f78fb304d26045f8aada75044ccb7475c0245444bfae59b2a1102f9
 
-RUN --mount=type=bind,source=install-clis.sh,target=/tmp/install-clis.sh \
-    sh /tmp/install-clis.sh
+ADD --link cli-layer.tar.gz /
